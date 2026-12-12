@@ -56,3 +56,7 @@ All endpoints in the project spec, plus `DELETE /saved-responses/{id}`,
 - Never commit `.env` or share the Supabase secret key.
 - Voice input (optional in the spec) is not included.
 - Notes are stored and managed only; the chatbot does not read them.
+
+## Live Demo
+
+https://mypersonalai-feyjx62dupcqurtjcwaykf.streamlit.app/
