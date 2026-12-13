@@ -38,7 +38,7 @@ class Query:
         row = {"created_at": stamp, "updated_at": stamp} | data
         if self.name == "messages":
             row["id"] = next(self.db.ids)
-        elif self.name != "feedback":
+        elif self.name not in ("feedback", "user_settings"):
             row.setdefault("id", str(uuid.uuid4()))
         self.rows.append(row)
         return row

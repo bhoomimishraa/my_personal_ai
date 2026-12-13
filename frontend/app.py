@@ -1,8 +1,9 @@
 import streamlit as st
 
-from api import call
+from api import call, log_out, require_login
 
 st.set_page_config(page_title="My Personal AI", page_icon="🤖", layout="centered")
+require_login()
 st.session_state.setdefault("conversation_id", None)
 
 
@@ -151,5 +152,8 @@ with st.sidebar:
         st.switch_page(CHAT)
     for item in PAGES:
         st.page_link(item)
+    st.divider()
+    st.caption(f"Signed in as {st.session_state.auth['email']}")
+    st.button("Log out", on_click=log_out, width="stretch")
 
 page.run()
